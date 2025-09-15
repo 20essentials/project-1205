@@ -1,0 +1,45 @@
+<aside class="circle-container"></aside>
+
+<style is:global>
+  .circle-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #ff6699, #ffcc66);
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+</style>
+
+<script >
+  import { $ } from '@/utils/functions';
+  import gsap from 'gsap';
+
+  const NUM_OF_CIRCLES = 40; 
+  const $circleContainer = $('.circle-container') as HTMLElement;
+
+  for (let i = 0; i < NUM_OF_CIRCLES; i++) {
+    const circle = document.createElement('div');
+    circle.classList.add('circle');
+    $circleContainer.appendChild(circle);
+  }
+
+  document.addEventListener('mousemove', (e: MouseEvent) => {
+    gsap.to('.circle', {
+      x: e.clientX,
+      y: e.clientY,
+      stagger: 0.02,     
+      ease: 'expo.out'
+    });
+  });
+</script>
